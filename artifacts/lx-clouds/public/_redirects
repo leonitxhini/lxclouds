@@ -1,1 +1,8 @@
+# The project pages were taken off the site (December 2026): old links go to the start page.
+/work        /     301
+/work/*      /     301
+/de/work     /de   301
+/de/work/*   /de   301
+/sq/work     /sq   301
+/sq/work/*   /sq   301
 /*    /index.html   200

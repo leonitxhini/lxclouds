@@ -1,9 +1,9 @@
 import { Link } from "wouter";
 import { useContact } from "@/components/ContactDialog";
 import { LogoMark } from "@/components/Logo";
-import { projects } from "@/data/projects";
-import { mailto, site } from "@/data/site";
-import { localeNames, locales, useLocale } from "@/i18n";
+import { mailto, navSections, site } from "@/data/site";
+import { useSectionNav } from "@/hooks/use-page";
+import { localeNames, locales, useHref, useLocale } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 const linkClass = "text-[14px] text-muted transition-colors duration-300 hover:text-accent-ink";
@@ -11,6 +11,8 @@ const linkClass = "text-[14px] text-muted transition-colors duration-300 hover:t
 export function Footer() {
   const openContact = useContact();
   const { t, locale, switchTo } = useLocale();
+  const href = useHref();
+  const { onClick: go } = useSectionNav();
   return (
     <footer className="border-t border-ink/[0.07] bg-paper">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -37,14 +39,14 @@ export function Footer() {
           </ul>
         </div>
 
-        <nav aria-label={t.footer.selectedWork}>
-          <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">{t.footer.selectedWork}</h2>
+        <nav aria-label={t.footer.explore}>
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">{t.footer.explore}</h2>
           <ul className="mt-4 space-y-2.5">
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} className={linkClass}>
-                  {p.name}
-                </Link>
+            {navSections.map((id) => (
+              <li key={id}>
+                <a href={href(`/#${id}`)} onClick={go(id)} className={linkClass}>
+                  {t.nav[id]}
+                </a>
               </li>
             ))}
           </ul>

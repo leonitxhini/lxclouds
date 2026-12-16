@@ -1,27 +1,16 @@
-import { shotSrc, type Project, type ShotRef } from "@/data/projects";
-import { useT } from "@/i18n";
 import { asset, cn } from "@/lib/utils";
 
 type FrameProps = {
-  project: Project;
-  shot: ShotRef;
+  /** Path of the screen image under public/. */
+  src: string;
+  alt: string;
   className?: string;
   /** Load immediately instead of lazily – for images above the fold. */
   eager?: boolean;
-  /** Use the half-size file; enough for cards and collages. */
-  small?: boolean;
-  /** Dark window chrome; defaults to whether the project's own site is dark. */
-  dark?: boolean;
 };
 
-/** Alt text of a screenshot: project name plus its translated caption. */
-export function useShotAlt() {
-  const t = useT();
-  return (project: Project, shot: ShotRef) => `${project.name} — ${t.projects[project.slug].captions[shot.file] ?? shot.file}`;
-}
-
-export function BrowserFrame({ project, shot, className, eager, small, dark = project.brand.dark }: FrameProps) {
-  const alt = useShotAlt();
+/** Desktop screen in a small browser window; `label` sits in the address bar. */
+export function BrowserFrame({ src, alt, label, className, eager, dark = false }: FrameProps & { label: string; dark?: boolean }) {
   return (
     <div
       className={cn(
@@ -46,12 +35,12 @@ export function BrowserFrame({ project, shot, className, eager, small, dark = pr
             dark ? "bg-white/[0.07] text-white/70" : "bg-ink/[0.045] text-ink/70",
           )}
         >
-          {project.domain}
+          {label}
         </span>
       </div>
       <img
-        src={asset(shotSrc(project, shot, small))}
-        alt={alt(project, shot)}
+        src={asset(src)}
+        alt={alt}
         width={1600}
         height={1000}
         loading={eager ? "eager" : "lazy"}
@@ -62,8 +51,8 @@ export function BrowserFrame({ project, shot, className, eager, small, dark = pr
   );
 }
 
-export function PhoneFrame({ project, shot, className, eager, small }: FrameProps) {
-  const alt = useShotAlt();
+/** Phone screen in a simple device frame. */
+export function PhoneFrame({ src, alt, className, eager }: FrameProps) {
   return (
     <div
       className={cn(
@@ -76,8 +65,8 @@ export function PhoneFrame({ project, shot, className, eager, small }: FrameProp
         aria-hidden="true"
       />
       <img
-        src={asset(shotSrc(project, shot, small))}
-        alt={alt(project, shot)}
+        src={asset(src)}
+        alt={alt}
         width={780}
         height={1688}
         loading={eager ? "eager" : "lazy"}

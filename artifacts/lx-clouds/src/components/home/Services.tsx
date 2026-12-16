@@ -1,18 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Bot, LayoutDashboard, Layers, Monitor, Plus, Smartphone, type LucideIcon } from "lucide-react";
+import { Bot, LayoutDashboard, Layers, Monitor, Plus, Smartphone, type LucideIcon } from "lucide-react";
 import { useState, type PointerEvent } from "react";
-import { Link } from "wouter";
 import { Reveal } from "@/components/Reveal";
-import { projects } from "@/data/projects";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
-/** Icon, tint and the project that demonstrates each service – same order as the copy. */
-const serviceMeta: { icon: LucideIcon; color: string; tint: string; proof?: string }[] = [
-  { icon: Monitor, color: "#8A5CF6", tint: "#F0E9FF", proof: "rron-rent-a-car" },
-  { icon: Smartphone, color: "#EE4D6E", tint: "#FFE9ED", proof: "zgjedhplus" },
-  { icon: Bot, color: "#3F6BF0", tint: "#E6EDFF", proof: "framenotion" },
-  { icon: LayoutDashboard, color: "#3F6BF0", tint: "#E6EDFF", proof: "subtoapi" },
+/** Icon and tint of each service – same order as the copy. */
+const serviceMeta: { icon: LucideIcon; color: string; tint: string }[] = [
+  { icon: Monitor, color: "#8A5CF6", tint: "#F0E9FF" },
+  { icon: Smartphone, color: "#EE4D6E", tint: "#FFE9ED" },
+  { icon: Bot, color: "#3F6BF0", tint: "#E6EDFF" },
+  { icon: LayoutDashboard, color: "#3F6BF0", tint: "#E6EDFF" },
   { icon: Layers, color: "#FFFFFF", tint: "rgba(255,255,255,0.14)" },
 ];
 
@@ -41,7 +39,6 @@ export function Services() {
           const Icon = meta.icon;
           const isOpen = open === i;
           const featured = i === t.items.length - 1;
-          const proof = projects.find((p) => p.slug === meta.proof);
           const panelId = `service-panel-${i}`;
           return (
             <li key={service.title} className={cn(featured && "sm:col-span-2")}>
@@ -115,19 +112,6 @@ export function Services() {
                               </motion.li>
                             ))}
                           </ul>
-                          {proof && (
-                            <Link
-                              href={`/work/${proof.slug}`}
-                              className="group/link mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-ink"
-                            >
-                              {t.seenIn} {proof.name}
-                              <ArrowUpRight
-                                className="size-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                                strokeWidth={2}
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          )}
                         </div>
                       </motion.div>
                     )}

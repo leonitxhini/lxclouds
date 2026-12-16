@@ -10,10 +10,8 @@ import {
 } from "framer-motion";
 import { ArrowRight, ChartNoAxesColumn, CodeXml, Monitor, Play, Plus, Rocket, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { Link } from "wouter";
 import { Button } from "@/components/Button";
 import { useContact } from "@/components/ContactDialog";
-import { projects } from "@/data/projects";
 import { useSectionNav } from "@/hooks/use-page";
 import { useT } from "@/i18n";
 import { asset, cn } from "@/lib/utils";
@@ -340,15 +338,19 @@ export function Hero() {
             <Button className="h-[48px] w-full px-[30px] text-[15px] sm:h-[46px] sm:w-auto" onClick={openContact}>
               {t.talk}
             </Button>
-            <Link
-              href="/work"
+            <a
+              href="#designs"
+              onClick={(e) => {
+                e.preventDefault();
+                goTo("designs");
+              }}
               className="group/btn inline-flex h-[48px] w-full items-center justify-center gap-4 rounded-full border border-white bg-white/90 pl-[26px] pr-2 text-[15px] font-medium shadow-card transition-shadow duration-300 hover:shadow-lift sm:h-[46px] sm:w-auto"
             >
-              {t.viewWork}
+              {t.viewDesigns}
               <span className="flex size-[30px] items-center justify-center rounded-full bg-accent/[0.1] text-accent transition-[background-color,color] duration-300 group-hover/btn:bg-accent group-hover/btn:text-white">
                 <Play className="size-3 translate-x-px fill-current" strokeWidth={0} aria-hidden="true" />
               </span>
-            </Link>
+            </a>
           </motion.div>
 
           <motion.ul
@@ -391,20 +393,6 @@ export function Hero() {
               {t.available}
             </p>
             <div className="flex items-center justify-between gap-3 sm:justify-start">
-              <ul className="flex pl-1.5" aria-label={t.builtLabel}>
-                {projects.map((p) => (
-                  <li
-                    key={p.slug}
-                    title={p.name}
-                    className={cn(
-                      "-ml-1.5 flex size-[28px] items-center justify-center overflow-hidden rounded-full shadow-[0_1px_3px_rgba(17,18,27,0.14)] ring-2 ring-white",
-                      p.brand.dark ? "bg-ink p-[3px]" : "bg-white p-[6px]",
-                    )}
-                  >
-                    <img src={asset(p.brand.icon)} alt={p.name} width={28} height={28} className="h-full w-full object-contain" />
-                  </li>
-                ))}
-              </ul>
               <button
                 type="button"
                 onClick={openContact}
@@ -419,7 +407,7 @@ export function Hero() {
           <motion.button
             {...rise(0.7)}
             type="button"
-            onClick={() => goTo("work")}
+            onClick={() => goTo("designs")}
             aria-label={t.scroll}
             className="mx-auto mt-7 hidden h-[34px] w-[22px] justify-center rounded-full border-[1.5px] border-ink/35 pt-[6px] transition-colors duration-300 hover:border-accent xl:flex"
           >

@@ -3,7 +3,7 @@ import { Check, CodeXml, MousePointer2, PenTool, Rocket, Settings, type LucideIc
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrowserFrame, PhoneFrame } from "@/components/Frames";
 import { Reveal } from "@/components/Reveal";
-import { projects } from "@/data/projects";
+import { designs } from "@/data/designs";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +14,11 @@ const stageMeta: { icon: LucideIcon; dot: string }[] = [
   { icon: Rocket, dot: "#FFFFFF" },
 ];
 
-const zgjedhplus = projects[0];
-const framenotion = projects[1];
-const framenotionAds = framenotion.gallery[2];
+// the collage shows three of the example designs from the "What we build" section – no client or own projects
+const demo = (id: (typeof designs)[number]["id"]) => designs.find((d) => d.id === id)!;
+const back = demo("rental");
+const front = demo("service");
+const phone = demo("beauty");
 
 type Pose = { x?: string; y?: string; scale?: number; z: number; lit: boolean };
 
@@ -39,7 +41,7 @@ const glass =
   "rounded-[16px] border border-white/25 bg-gradient-to-br from-white/[0.95] to-[#DAD6FF]/90 text-ink shadow-[0_26px_50px_-20px_rgba(0,0,0,0.7)]";
 
 /** The extra card each stage brings in. */
-function StageDetail({ stage, chips }: { stage: number; chips: string[] }) {
+function StageDetail({ stage, chips, launch }: { stage: number; chips: string[]; launch: string[] }) {
   const pop = {
     initial: { opacity: 0, y: 18, scale: 0.94 },
     animate: { opacity: 1, y: 0, scale: 1 },
@@ -65,10 +67,10 @@ function StageDetail({ stage, chips }: { stage: number; chips: string[] }) {
           {...pop}
           className="absolute left-[42%] top-[58%] z-40 hidden rounded-[14px] border border-white/10 bg-[#0C0D16]/95 px-4 py-3 font-mono text-[10.5px] leading-[1.65] text-white/80 shadow-[0_26px_50px_-18px_rgba(0,0,0,0.8)] backdrop-blur sm:block"
         >
-          <span className="text-[#C792EA]">export async function</span> <span className="text-[#82AAFF]">createAd</span>(url) {"{"}
-          {"\n"}  <span className="text-[#C792EA]">const</span> page = <span className="text-[#C792EA]">await</span> analyse(url);
-          {"\n"}  <span className="text-[#C792EA]">const</span> script = <span className="text-[#C792EA]">await</span> write(page);
-          {"\n"}  <span className="text-[#C792EA]">return</span> render(script, {"{"} format: <span className="text-[#C3E88D]">"9:16"</span> {"}"});
+          <span className="text-[#C792EA]">export async function</span> <span className="text-[#82AAFF]">book</span>(slot) {"{"}
+          {"\n"}  <span className="text-[#C792EA]">const</span> free = <span className="text-[#C792EA]">await</span> isAvailable(slot);
+          {"\n"}  <span className="text-[#C792EA]">if</span> (!free) <span className="text-[#C792EA]">return</span> suggest(slot);
+          {"\n"}  <span className="text-[#C792EA]">return</span> confirm(slot, {"{"} notify: <span className="text-[#C3E88D]">"email"</span> {"}"});
           {"\n"}
           {"}"}
         </motion.pre>
@@ -87,16 +89,16 @@ function StageDetail({ stage, chips }: { stage: number; chips: string[] }) {
       )}
       {stage === 3 && (
         <motion.ul key="live" {...pop} className="absolute left-[4%] top-[14%] z-40 hidden space-y-2 sm:block">
-          {projects.map((p, i) => (
+          {launch.map((label, i) => (
             <motion.li
-              key={p.slug}
+              key={label}
               initial={{ opacity: 0, x: -14 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.12 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.1] py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-white backdrop-blur"
+              className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-[#151624]/90 py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)] backdrop-blur"
             >
               <span className="size-[7px] animate-pulse-dot rounded-full bg-[#22c55e]" />
-              {p.domain}
+              {label}
             </motion.li>
           ))}
         </motion.ul>
@@ -124,7 +126,13 @@ function Collage({ stage }: { stage: number }) {
         ]}
       >
         <div className="[transform:perspective(1300px)_rotateY(-16deg)_rotateX(8deg)_rotate(-3deg)]">
-          <BrowserFrame project={framenotion} shot={framenotionAds} small dark className="shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)]" />
+          <BrowserFrame
+            src={`/showcase/${back.id}.webp`}
+            alt=""
+            label={back.demoName}
+            dark
+            className="shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)]"
+          />
         </div>
       </Piece>
 
@@ -139,7 +147,12 @@ function Collage({ stage }: { stage: number }) {
         ]}
       >
         <div className="[transform:perspective(1300px)_rotateY(-16deg)_rotateX(8deg)_rotate(-3deg)]">
-          <BrowserFrame project={zgjedhplus} shot={zgjedhplus.cover} small className="shadow-[0_36px_70px_-22px_rgba(0,0,0,0.8)]" />
+          <BrowserFrame
+            src={`/showcase/${front.id}.webp`}
+            alt=""
+            label={front.demoName}
+            className="shadow-[0_36px_70px_-22px_rgba(0,0,0,0.8)]"
+          />
         </div>
       </Piece>
 
@@ -153,7 +166,7 @@ function Collage({ stage }: { stage: number }) {
           { z: 20, lit: true },
         ]}
       >
-        <PhoneFrame project={zgjedhplus} shot={zgjedhplus.coverMobile} small className="rotate-[7deg] shadow-[0_30px_50px_-18px_rgba(0,0,0,0.85)]" />
+        <PhoneFrame src={`/showcase/${phone.id}-m.webp`} alt="" className="rotate-[7deg] shadow-[0_30px_50px_-18px_rgba(0,0,0,0.85)]" />
       </Piece>
 
       {/* the four stages as a glass checklist */}
@@ -181,7 +194,7 @@ function Collage({ stage }: { stage: number }) {
         </motion.span>
       </div>
 
-      {/* a figure the live product publishes itself */}
+      {/* what launch day hands over */}
       <Piece
         stage={stage}
         className="right-0 top-[58%] w-[25%]"
@@ -193,14 +206,12 @@ function Collage({ stage }: { stage: number }) {
         ]}
       >
         <div className={cn(glass, "-rotate-[5deg] p-[9%]")}>
-          <p className="text-[clamp(6.5px,1.05vw,10px)] font-medium text-muted">
-            {zgjedhplus.name} · {t.statLabel}
-          </p>
+          <p className="text-[clamp(6.5px,1.05vw,10px)] font-medium text-muted">{t.statLabel}</p>
           <p className="mt-[0.15em] text-[clamp(13px,2.5vw,22px)] font-semibold leading-none tracking-[-0.02em] text-accent">{t.statValue}</p>
           <p className="mt-[0.4em] text-[clamp(6px,0.95vw,9px)] text-muted">{t.statBody}</p>
           <p className="mt-[9%] flex items-center gap-[0.5em] border-t border-accent/15 pt-[7%] text-[clamp(6px,0.95vw,9px)] font-medium text-ink/70">
             <span className="size-[5px] rounded-full bg-[#22c55e]" />
-            {zgjedhplus.domain}
+            {t.statFoot}
           </p>
         </div>
       </Piece>
@@ -217,7 +228,7 @@ function Collage({ stage }: { stage: number }) {
         </p>
       </div>
 
-      <StageDetail stage={stage} chips={t.stages[2].chips} />
+      <StageDetail stage={stage} chips={t.stages[2].chips} launch={t.launch} />
     </div>
   );
 }

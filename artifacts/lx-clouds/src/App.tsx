@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { lazy, Suspense } from "react";
-import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
+import { Redirect, Route, Router as WouterRouter, Switch, useLocation } from "wouter";
 import { ContactProvider } from "@/components/ContactDialog";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -8,8 +8,6 @@ import { LocaleProvider, useLocale } from "@/i18n";
 import Home from "@/pages/Home";
 
 // everything but the home page loads when it is first visited
-const Work = lazy(() => import("@/pages/Work"));
-const CaseStudy = lazy(() => import("@/pages/CaseStudy"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const AdminApp = lazy(() => import("@/admin/AdminApp"));
 const DemoPublic = lazy(() => import("@/pages/DemoPublic"));
@@ -67,8 +65,13 @@ function Pages() {
           <Suspense fallback={<div className="min-h-screen" />}>
             <Switch location={location}>
               <Route path="/" component={Home} />
-              <Route path="/work" component={Work} />
-              <Route path="/work/:slug">{(params) => <CaseStudy slug={params.slug} />}</Route>
+              {/* the project pages were taken off the site (December 2026); old links land on the start page */}
+              <Route path="/work">
+                <Redirect to="/" replace />
+              </Route>
+              <Route path="/work/*">
+                <Redirect to="/" replace />
+              </Route>
               <Route component={NotFound} />
             </Switch>
           </Suspense>

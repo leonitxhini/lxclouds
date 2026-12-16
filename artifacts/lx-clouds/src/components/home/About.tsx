@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { Infinity as InfinityIcon, Users } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
-import { projects } from "@/data/projects";
+import { designs } from "@/data/designs";
 import { localeNames, locales, useT } from "@/i18n";
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
@@ -71,7 +71,7 @@ export function About() {
         </div>
         <ul className="flex gap-2.5 sm:gap-3">
           <Tile
-            figure={<span className="text-[28px] font-semibold leading-none tracking-[-0.02em]">{projects.length}</span>}
+            figure={<span className="text-[28px] font-semibold leading-none tracking-[-0.02em]">{designs.length}</span>}
             label={t.tiles[0]}
           />
           <Tile figure={<InfinityIcon className="size-7" strokeWidth={1.8} aria-hidden="true" />} label={t.tiles[1]} />

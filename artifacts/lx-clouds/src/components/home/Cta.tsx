@@ -1,10 +1,10 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Sparkle, SquareArrowOutUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkle } from "lucide-react";
 import { useRef, type PointerEvent, type ReactNode } from "react";
-import { Link } from "wouter";
 import { Reveal } from "@/components/Reveal";
 import { mailto } from "@/data/site";
-import { useT } from "@/i18n";
+import { useSectionNav } from "@/hooks/use-page";
+import { useHref, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 /** Lets its child lean a few pixels towards the pointer. */
@@ -75,9 +75,11 @@ function Marquee({ items }: { items: string[] }) {
   );
 }
 
-/** Closing call to action, shared by the home page and the work pages. */
+/** Closing call to action at the end of the home page. */
 export function Cta({ marquee = false }: { marquee?: boolean }) {
   const t = useT();
+  const href = useHref();
+  const { onClick: go } = useSectionNav();
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative mt-20 overflow-hidden xl:mt-24">
       {marquee && <Marquee items={t.cta.marquee} />}
@@ -104,13 +106,14 @@ export function Cta({ marquee = false }: { marquee?: boolean }) {
             </a>
           </Magnetic>
           <Magnetic className="w-full sm:w-auto">
-            <Link
-              href="/work"
+            <a
+              href={href("/#designs")}
+              onClick={go("designs")}
               className="inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full border border-ink/10 bg-white px-8 text-[15.5px] font-medium shadow-[0_1px_2px_rgba(17,18,27,0.04)] transition-[border-color,color] duration-300 hover:border-accent/40 hover:text-accent-ink sm:w-auto"
             >
-              {t.cta.work}
-              <SquareArrowOutUpRight className="size-4" strokeWidth={1.9} aria-hidden="true" />
-            </Link>
+              {t.cta.designs}
+              <ArrowUpRight className="size-4" strokeWidth={1.9} aria-hidden="true" />
+            </a>
           </Magnetic>
         </div>
       </Reveal>

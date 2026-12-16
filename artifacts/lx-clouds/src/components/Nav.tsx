@@ -62,8 +62,7 @@ export function Nav() {
   const { goTo, onClick: go } = useSectionNav();
   const onHome = location === "/";
   const activeSection = useActiveSection(navSections, onHome);
-  // on /work and case studies the "Work" entry stays marked
-  const active = onHome ? activeSection : location.startsWith("/work") ? "work" : null;
+  const active = onHome ? activeSection : null;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -125,8 +124,8 @@ export function Nav() {
             <Mail className="size-[17px]" strokeWidth={1.7} aria-hidden="true" />
             {t.nav.email}
           </a>
-          <ButtonLink href={href("/#work")} onClick={go("work")} size="sm" className="h-[38px] px-[18px]">
-            {t.nav.viewProjects}
+          <ButtonLink href={href("/#designs")} onClick={go("designs")} size="sm" className="h-[38px] px-[18px]">
+            {t.nav.viewDesigns}
           </ButtonLink>
         </div>
 
