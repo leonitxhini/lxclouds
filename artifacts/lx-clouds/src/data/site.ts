@@ -1,5 +1,5 @@
 export const site = {
-  name: "Leonit Xhini",
+  name: "LX Clouds",
   domain: "lxclouds.com",
   url: "https://lxclouds.com",
   email: "info@lxclouds.com",

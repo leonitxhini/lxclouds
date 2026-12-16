@@ -19,7 +19,7 @@ export function Footer() {
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5">
             <LogoMark size={26} />
-            <span className="text-[16px] font-semibold tracking-[-0.01em]">LX / {site.name}</span>
+            <span className="text-[16px] font-semibold tracking-[-0.01em]">{site.name}</span>
           </Link>
           <p className="mt-3 max-w-[280px] text-[14px] leading-relaxed text-muted">{t.common.role}</p>
           <ul className="mt-5 flex gap-4" aria-label={t.nav.language}>

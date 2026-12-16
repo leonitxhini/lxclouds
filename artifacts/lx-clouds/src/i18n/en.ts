@@ -1,9 +1,9 @@
 export const en = {
   meta: {
-    homeTitle: "Leonit Xhini — Independent Developer & Digital Product Builder",
+    homeTitle: "LX Clouds — Independent Developer & Digital Product Builder",
     homeDescription:
       "Websites, mobile apps, AI products and custom software for small businesses and companies digitising their systems — designed and developed from the first concept to the finished experience.",
-    notFoundTitle: "Page not found — Leonit Xhini",
+    notFoundTitle: "Page not found — LX Clouds",
     notFoundDescription: "This page does not exist.",
   },
 
