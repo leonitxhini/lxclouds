@@ -52,7 +52,7 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ### `artifacts/lx-clouds` (`@workspace/lx-clouds`)
 
-Personal portfolio of Leonit Xhini (lxclouds.com). React + Vite + Tailwind v4, client-side routing with wouter.
+Website of LX Clouds (lxclouds.com). Since December 2026 the owner's personal name appears nowhere on the public site (brand name `site.name` = "LX Clouds") – do not add it back. React + Vite + Tailwind v4, client-side routing with wouter.
 
 - **Deploy:** Cloudflare Pages project `lxclouds`, connected to this repo. A push to `main` builds (`pnpm --filter @workspace/lx-clouds run build`, output `artifacts/lx-clouds/dist`) and goes live on lxclouds.com.
 - **Routes:** `/` (home), also under `/de` and `/sq`; `/admin` (Studio) and `/d/:slug` (shared demo) without a language prefix. `public/_redirects` provides the SPA fallback.

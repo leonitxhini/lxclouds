@@ -2,7 +2,7 @@ import type { Dict } from "./en";
 
 export const de: Dict = {
   meta: {
-    homeTitle: "LX Clouds — Unabhängiger Entwickler für digitale Produkte",
+    homeTitle: "LX Clouds — Websites, Apps & digitale Produkte",
     homeDescription:
       "Ich gestalte und entwickle Websites, mobile Apps, KI-Produkte und individuelle Software für kleine Unternehmen und Firmen, die ihre Abläufe digitalisieren – vom ersten Konzept bis zum fertigen Produkt.",
     notFoundTitle: "Seite nicht gefunden — LX Clouds",

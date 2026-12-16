@@ -1,6 +1,6 @@
 export const en = {
   meta: {
-    homeTitle: "LX Clouds — Independent Developer & Digital Product Builder",
+    homeTitle: "LX Clouds — Websites, Apps & Digital Products",
     homeDescription:
       "Websites, mobile apps, AI products and custom software for small businesses and companies digitising their systems — designed and developed from the first concept to the finished experience.",
     notFoundTitle: "Page not found — LX Clouds",
